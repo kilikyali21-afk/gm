@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Günaydın Aşkımmm 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#ffdde1; /* pembe */
+      --bg-2:#ee9ca7; /* gül */
+      --bg-3:#c3cfe2; /* morumsu */
+      --text:#3a1c47;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      min-height:100svh;
+      overflow:hidden;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      background: radial-gradient(1200px 800px at 10% 10%, var(--bg-1), transparent 60%),
+                  radial-gradient(1200px 800px at 90% 20%, var(--bg-2), transparent 60%),
+                  linear-gradient(180deg, var(--bg-3), #ffffff);
+    }
+
+    /* Başlık */
+    .hero{
+      position:relative;
+      z-index:5;
+      width:100%;
+      height:100svh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:clamp(12px,2.4vw,32px);
+    }
+    .title{
+      color:var(--text);
+      line-height:1.1;
+      text-shadow:0 8px 24px rgba(0,0,0,.12);
+      font-weight:800;
+      font-size:clamp(28px,8vw,84px);
+      letter-spacing:.5px;
+    }
+    .subtitle{
+      margin-top:.4rem;
+      color:#5a2b6a;
+      font-weight:600;
+      font-size:clamp(14px,3.5vw,22px);
+      opacity:.9;
+    }
+
+    /* Gökyüzü katmanı */
+    #sky{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    .floating{
+      position:fixed;
+      bottom:-15vh;
+      will-change:transform, opacity;
+      animation-name:floatUp;
+      animation-timing-function:linear;
+      animation-iteration-count:infinite;
+      filter:drop-shadow(0 8px 12px rgba(0,0,0,.12));
+    }
+    .floating svg{display:block;width:100%;height:100%}
+
+    @keyframes floatUp{
+      0%{transform:translate3d(var(--x0,0px), 0, 0) scale(var(--scale,1)); opacity:0}
+      10%{opacity:1}
+      50%{transform:translate3d(var(--x1,10px), -60vh, 0) scale(var(--scale,1));}
+      100%{transform:translate3d(var(--x2,-10px), -130vh, 0) scale(var(--scale,1)); opacity:0}
+    }
+
+    /* Replay butonu */
+    .controls{
+      position:fixed; inset:auto 0 16px 0; display:flex; justify-content:center; z-index:10; pointer-events:auto;
+    }
+    .btn{
+      background:#6a00f4;
+      color:#fff;
+      border:none; border-radius:999px;
+      padding:.9rem 1.3rem;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 10px 24px rgba(106,0,244,.25);
+      transition:transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 14px 32px rgba(106,0,244,.35)}
+    .btn:active{transform:translateY(1px);}
+
+    /* Hareket azaltma erişilebilirliği */
+    @media (prefers-reduced-motion: reduce){
+      .floating{animation-duration:0s!important; opacity:.3}
+    }
+  </style>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+
+  <main class="hero">
+    <div>
+      <h1 class="title">Günaydın aşkımmm ☀️💖</h1>
+      <p class="subtitle">Bugün de kalbim seninle uçuyor Fatma Hanım …</p>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button class="btn" id="replay" aria-label="Tekrar uçur">Tekrar uçur ✨</button>
+  </div>
+
+  <script>
+    const sky = document.getElementById('sky');
+
+    const palette = [
+      '#ff3b6b', // canlı pembe-kırmızı
+      '#ff6fa3', // pembe
+      '#b96bff', // mor
+      '#ff9ed1', // açık pembe
+      '#d7263d'  // kırmızı
+    ];
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+    function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function makeHeart(color){
+      return `<?xml version="1.0" encoding="UTF-8"?><svg viewBox="0 0 64 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-opacity=".2" stop-color="#fff"/>
+            <stop offset="1" stop-opacity="0" stop-color="#fff"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 56S4 40 4 22C4 11 12 4 22 4c6 0 9 3 10 6 1-3 4-6 10-6 10 0 18 7 18 18 0 18-28 34-28 34z" fill="${color}"/>
+        <path d="M22 8c5 0 8 2 10 6" stroke="url(#g)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function makeBalloon(color){
+      return `<?xml version="1.0" encoding="UTF-8"?><svg viewBox="0 0 64 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
+        <defs>
+          <radialGradient id="r" cx="35%" cy="25%" r="60%">
+            <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+            <stop offset="0.2" stop-color="#fff" stop-opacity=".5"/>
+            <stop offset="1" stop-color="${color}" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="32" cy="40" rx="24" ry="32" fill="url(#r)"/>
+        <path d="M32 72c0 5-6 6-6 10 0 3 3 6 6 6s6-3 6-6c0-4-6-5-6-10z" fill="${color}"/>
+        <path d="M32 88 C 28 92, 24 96, 28 100" stroke="#774c4f" stroke-width="2" fill="none"/>
+      </svg>`;
+    }
+
+    function spawnOne(kind){
+      const w = rand(22, 80); // px
+      const el = document.createElement('div');
+      el.className = 'floating';
+      el.style.left = rand(0, 100) + 'vw';
+      el.style.width = w + 'px';
+      el.style.height = (kind === 'balloon' ? w * 1.6 : w * 1.0) + 'px';
+      el.style.setProperty('--scale', rand(0.8, 1.4).toFixed(2));
+      el.style.setProperty('--x0', (rand(-15, 15).toFixed(1)) + 'px');
+      el.style.setProperty('--x1', (rand(-40, 40).toFixed(1)) + 'px');
+      el.style.setProperty('--x2', (rand(-25, 25).toFixed(1)) + 'px');
+      el.style.animationDuration = rand(9, 18).toFixed(2) + 's';
+      el.style.animationDelay = (-rand(0, 18)).toFixed(2) + 's'; // akış dolu başlasın
+
+      const color = pick(palette);
+      const svg = kind === 'balloon' ? makeBalloon(color) : makeHeart(color);
+      el.innerHTML = svg;
+      sky.appendChild(el);
+
+      // bellek sızıntısı olmasın: bir süre sonra kaldır
+      const ttl = 20000; // 20s yeterli, anim sonsuz olduğu için düzenli temizle
+      setTimeout(() => { el.remove(); }, ttl);
+    }
+
+    function launch(showers=1){
+      for(let s=0; s<showers; s++){
+        // kalpler biraz daha fazla olsun
+        const hearts = 28;
+        const balloons = 16;
+        for(let i=0;i<hearts;i++) setTimeout(()=>spawnOne('heart'), i*120);
+        for(let j=0;j<balloons;j++) setTimeout(()=>spawnOne('balloon'), j*180);
+      }
+    }
+
+    function reset(){
+      sky.querySelectorAll('.floating').forEach(n=>n.remove());
+      launch(1);
+    }
+
+    document.getElementById('replay').addEventListener('click', reset);
+
+    // İlk yüklemede başlat
+    launch(1);
+  </script>
+</body>
+</html>
